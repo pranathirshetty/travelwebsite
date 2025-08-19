@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Wanderlust Travels</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 30px;
+        width: 320px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="registration-container">
+      <h1>Join the Adventure</h1>
+      <p class="subtitle">REGISTER HERE</p>
+
+      <form action="/register-user" method="POST">
+        <div class="form-group">
+          <label for="fullName" id="name">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            class="input-field"
+            placeholder="Name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="input-field"
+            placeholder="Email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="input-field"
+            placeholder="Phone"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="arrival">Arrival</label>
+          <input type="date" id="arrival" name="arrival" required />
+
+          <label for="departure">Departure</label>
+          <input type="date" id="departure" name="departure" required />
+        </div>
+        <button type="submit" class="btn-submit">Submit</button>
+      </form>
+    </div>
+    <script>
+      const registrationForm = document.querySelector("form");
+      registrationForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("Your registration has been submitted!");
+        registrationForm.reset();
+      });
+    </script>
+  </body>
+</html>
