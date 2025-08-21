@@ -8,7 +8,7 @@ const port = 3000;
 app.use(cors());
 app.use(express.json());
 
-// 1. Connect to the SQLite database
+
 const db = new sqlite3.Database('./bookings.db', (err) => {
   if (err) {
     console.error(err.message);
@@ -16,7 +16,6 @@ const db = new sqlite3.Database('./bookings.db', (err) => {
   console.log('Connected to the bookings database.');
 });
 
-// In server.js
 
 const createTableSql = `
   CREATE TABLE IF NOT EXISTS bookings (
@@ -29,7 +28,7 @@ const createTableSql = `
   );
 `;
 
-// 3. Run the CREATE TABLE command when the server starts
+
 db.run(createTableSql, (err) => {
   if (err) {
     console.error("Error creating table:", err.message);
@@ -38,16 +37,14 @@ db.run(createTableSql, (err) => {
   }
 });
 
-// 👇 This is the block of code that you needed to update.
-// 4. Create the POST API endpoint for new bookings
+
 app.post('/api/bookings', (req, res) => {
-  // Get only the data that the form is actually sending
+
   const { name, email, date, travelers } = req.body;
 
-  // Updated SQL statement without the destination column
+
   const sql = `INSERT INTO bookings (customer_name, customer_email, booking_date, travelers) VALUES (?, ?, ?, ?)`;
 
-  // Updated values array to match the new SQL
   const values = [name, email, date, travelers];
 
   db.run(sql, values, function(err) {
